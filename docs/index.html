@@ -1,0 +1,574 @@
+<title>Adoption Signals Digest - Interactive Demo</title>
+<style>
+  :root {
+    --bg: #f5f3ef;
+    --surface: #ffffff;
+    --surface-sunken: #efece4;
+    --ink: #1c2024;
+    --ink-soft: #52585f;
+    --ink-faint: #878d93;
+    --line: #e3dfd5;
+    --accent: #2f5d57;
+    --accent-ink: #e9f1ef;
+    --celebrate: #1f7a4d;
+    --celebrate-bg: #e7f4ec;
+    --nurture: #a3650f;
+    --nurture-bg: #faf1e2;
+    --chip-bg: #f0ede4;
+    --shadow: 0 1px 2px rgba(28,32,36,0.04), 0 8px 24px -12px rgba(28,32,36,0.12);
+    --font-display: Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-ui: -apple-system, "Segoe UI", system-ui, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #15171a;
+    --surface: #1d2023;
+    --surface-sunken: #24272b;
+    --ink: #eceae4;
+    --ink-soft: #b2aea4;
+    --ink-faint: #7a766d;
+    --line: #34373b;
+    --accent: #6fb3a3;
+    --accent-ink: #12201c;
+    --celebrate: #5fc98e;
+    --celebrate-bg: #16271e;
+    --nurture: #e0a94e;
+    --nurture-bg: #2a2114;
+    --chip-bg: #26292d;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15171a;
+      --surface: #1d2023;
+      --surface-sunken: #24272b;
+      --ink: #eceae4;
+      --ink-soft: #b2aea4;
+      --ink-faint: #7a766d;
+      --line: #34373b;
+      --accent: #6fb3a3;
+      --accent-ink: #12201c;
+      --celebrate: #5fc98e;
+      --celebrate-bg: #16271e;
+      --nurture: #e0a94e;
+      --nurture-bg: #2a2114;
+      --chip-bg: #26292d;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 2.6rem);
+    line-height: 1.12;
+    margin: 0.5rem 0 0;
+    text-wrap: balance;
+    font-weight: 500;
+  }
+
+  .lede {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 58ch;
+    margin: 0.9rem 0 0;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.4rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+  }
+  .meta-row strong { color: var(--ink); font-weight: 600; }
+
+  /* ---- Slack-like digest mock ---- */
+  .mock-shell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .mock-channel-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-sunken);
+    font-size: 0.88rem;
+  }
+  .mock-channel-bar .hash { color: var(--ink-faint); }
+  .mock-channel-bar .chan-name { font-weight: 700; }
+  .mock-channel-bar .members {
+    margin-left: auto;
+    color: var(--ink-faint);
+    font-size: 0.78rem;
+  }
+
+  .mock-body { padding: 1.2rem 1.1rem 0.6rem; }
+
+  .msg {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), #6fa89d);
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    color: var(--accent-ink);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .msg-main { flex: 1; min-width: 0; }
+
+  .msg-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.15rem;
+  }
+  .bot-name { font-weight: 700; font-size: 0.92rem; }
+  .bot-tag {
+    font-size: 0.65rem;
+    background: var(--chip-bg);
+    color: var(--ink-faint);
+    padding: 0.05rem 0.35rem;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .msg-time { font-size: 0.75rem; color: var(--ink-faint); }
+
+  .digest-title { font-size: 0.95rem; font-weight: 600; margin: 0.35rem 0 0.1rem; }
+  .digest-sub { font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 0.9rem; }
+
+  .signal-section { margin-bottom: 0.9rem; }
+  .signal-section-head {
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+  .signal-section-head.celebrate { color: var(--celebrate); }
+  .signal-section-head.nurture { color: var(--nurture); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  .signal-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.4rem 0.5rem;
+    border-radius: 7px;
+    font-size: 0.86rem;
+    transition: background 0.12s ease;
+  }
+  .signal-row:hover { background: var(--surface-sunken); }
+  .signal-row .acct {
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .signal-row .acct:hover { border-bottom-color: var(--accent); }
+  .signal-row .detail { color: var(--ink-soft); }
+  .signal-row .touch {
+    margin-left: auto;
+    flex: none;
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.05rem;
+  }
+
+  .thread-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.6rem 0 1rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 8px;
+    border: 1px dashed var(--line);
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+  }
+  .thread-toggle:hover { background: var(--surface-sunken); }
+  .thread-toggle .chevron { transition: transform 0.15s ease; flex: none; }
+  .thread-toggle[aria-expanded="true"] .chevron { transform: rotate(90deg); }
+  .thread-toggle .count-pill {
+    margin-left: auto;
+    background: var(--chip-bg);
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .thread-pane {
+    display: none;
+    border-left: 2px solid var(--line);
+    margin-left: 0.4rem;
+    padding: 0.2rem 0 0.6rem 1rem;
+  }
+  .thread-pane.open { display: block; }
+  .thread-pane .signal-section-head { font-size: 0.76rem; }
+  .thread-pane .signal-row { font-size: 0.82rem; }
+
+  .footer-line {
+    font-size: 0.76rem;
+    color: var(--ink-faint);
+    padding: 0.6rem 0 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ---- workflow ---- */
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.75rem;
+  }
+  .flow-step {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.9rem 0.9rem 1rem;
+    position: relative;
+  }
+  .flow-step .num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .flow-step .label {
+    font-weight: 600;
+    font-size: 0.88rem;
+    margin: 0.3rem 0 0.2rem;
+  }
+  .flow-step .note {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .cta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .cta-list li {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    font-size: 0.92rem;
+  }
+  .cta-list .mark {
+    flex: none;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    background: var(--accent-ink);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-top: 0.1rem;
+  }
+  .cta-list strong { font-weight: 600; }
+  .cta-list span.detail-text { color: var(--ink-soft); }
+
+  .disclaimer {
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+  }
+
+  a.plain { color: var(--accent); }
+</style>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Portfolio case study · interactive demo</div>
+    <h1>Adoption Signals Digest</h1>
+    <p class="lede">
+      A bi-weekly automated digest that turns CRM + product-usage data into prioritized,
+      click-through talking points for a Customer Success team - delivered straight into
+      the channel they already work in.
+    </p>
+    <div class="meta-row">
+      <span><strong>~400</strong> accounts covered</span>
+      <span><strong>12</strong> account owners</span>
+      <span><strong>Twice a month</strong> · 1st &amp; 15th</span>
+      <span><strong>0</strong> dashboards to check</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>What an owner actually sees</h2>
+    <p class="lede" style="margin-bottom:1rem; font-size:0.95rem;">
+      This is a live, interactive reconstruction - click into the thread the same way an
+      account owner would on the 1st of the month.
+    </p>
+
+    <div class="mock-shell">
+      <div class="mock-channel-bar">
+        <span class="hash">#</span>
+        <span class="chan-name">team-jordan</span>
+        <span class="members">34 accounts in this book</span>
+      </div>
+
+      <div class="mock-body">
+        <div class="msg">
+          <div class="avatar">AS</div>
+          <div class="msg-main">
+            <div class="msg-head">
+              <span class="bot-name">Adoption Signals</span>
+              <span class="bot-tag">APP</span>
+              <span class="msg-time">8:03 AM</span>
+            </div>
+            <div class="digest-title">📣 Celebration &amp; Nurture digest - @Jordan</div>
+            <div class="digest-sub">9 of 34 accounts have a signal this run</div>
+
+            <div class="signal-section">
+              <div class="signal-section-head celebrate"><span class="dot"></span> Celebrations - top 5 of 7</div>
+
+              <div class="signal-row">
+                <a class="acct" href="#" onclick="return false;">Riverside Co-op</a>
+                <span class="detail">- crossed 1,000 registered users (currently 1,000+)</span>
+                <span class="touch">02/09</span>
+              </div>
+              <div class="signal-row">
+                <a class="acct" href="#" onclick="return false;">Maple &amp; Co</a>
+                <span class="detail">- published 1 new project - now live</span>
+                <span class="touch">28/08</span>
+              </div>
+              <div class="signal-row">
+                <a class="acct" href="#" onclick="return false;">Harrow District</a>
+                <span class="detail">- used polling for the first time</span>
+                <span class="touch">25/08</span>
+              </div>
+              <div class="signal-row">
+                <a class="acct" href="#" onclick="return false;">Birchfield Utilities</a>
+                <span class="detail">- created 2 new projects</span>
+                <span class="touch">21/08</span>
+              </div>
+              <div class="signal-row">
+                <a class="acct" href="#" onclick="return false;">Castlemere Transit</a>
+                <span class="detail">- crossed 500 registered users (currently 500+)</span>
+                <span class="touch">19/08</span>
+              </div>
+            </div>
+
+            <div class="signal-section">
+              <div class="signal-section-head nurture"><span class="dot"></span> Nurture - top 2 of 2</div>
+              <div class="signal-row">
+                <a class="acct" href="#" onclick="return false;">Dunmore Logistics</a>
+                <span class="detail">- no new activity in 60+ days (check-in opportunity)</span>
+                <span class="touch">14/06</span>
+              </div>
+              <div class="signal-row">
+                <a class="acct" href="#" onclick="return false;">Ashgrove Housing Trust</a>
+                <span class="detail">- no admin login in 30+ days</span>
+                <span class="touch">22/07</span>
+              </div>
+            </div>
+
+            <button class="thread-toggle" id="threadBtn" aria-expanded="false" aria-controls="threadPane" onclick="toggleThread()">
+              <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 2L9 6L4 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="threadBtnLabel">Open thread for 2 more</span>
+              <span class="count-pill">2</span>
+            </button>
+
+            <div class="thread-pane" id="threadPane">
+              <div class="signal-section-head celebrate" style="margin-top:0.4rem;"><span class="dot"></span> Celebrations 6-7</div>
+              <div class="signal-row">
+                <a class="acct" href="#" onclick="return false;">Fenwick County</a>
+                <span class="detail">- crossed 100 registered users (currently 100+)</span>
+                <span class="touch">17/08</span>
+              </div>
+              <div class="signal-row">
+                <a class="acct" href="#" onclick="return false;">Thorncliffe Parish</a>
+                <span class="detail">- used budgeting for the first time</span>
+                <span class="touch">15/08</span>
+              </div>
+            </div>
+
+            <div class="footer-line">Accounts are ordered with the ones most in need of attention first.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it fits into the week</h2>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="num">01</div>
+        <div class="label">Scheduled trigger</div>
+        <div class="note">1st &amp; 15th, 8am - rolls to the nearest weekday automatically.</div>
+      </div>
+      <div class="flow-step">
+        <div class="num">02</div>
+        <div class="label">Pull + compute</div>
+        <div class="note">CRM ownership + usage warehouse joined per account; signals computed stateless.</div>
+      </div>
+      <div class="flow-step">
+        <div class="num">03</div>
+        <div class="label">Sort by urgency</div>
+        <div class="note">At-risk, longest-untouched accounts surface first in every section.</div>
+      </div>
+      <div class="flow-step">
+        <div class="num">04</div>
+        <div class="label">Post to owner's channel</div>
+        <div class="note">Top 5 per section up front; the rest one click away in a thread.</div>
+      </div>
+      <div class="flow-step">
+        <div class="num">05</div>
+        <div class="label">Owner clicks through</div>
+        <div class="note">Account name links straight to the CRM record - no searching.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The engine behind it: an LLM agent, not a script</h2>
+    <p class="lede" style="margin-bottom:1rem; font-size:0.95rem;">
+      There is no conventional codebase running in production. Every run is executed by
+      an LLM agent reading a versioned specification I wrote and hardened like software,
+      not a one-off prompt.
+    </p>
+    <ul class="cta-list">
+      <li>
+        <span class="mark">✓</span>
+        <span><strong>Spec-as-code.</strong> <span class="detail-text">Every rule, threshold, and edge case lives in one versioned natural-language spec the agent executes each run, with a change log.</span></span>
+      </li>
+      <li>
+        <span class="mark">✓</span>
+        <span><strong>Hallucination guardrails.</strong> <span class="detail-text">An early version invented a signal with no record behind it. The fix: no signal renders without a real, linkable source, enforced as a hard rule in the spec.</span></span>
+      </li>
+      <li>
+        <span class="mark">✓</span>
+        <span><strong>Regression-tested prompts.</strong> <span class="detail-text">Spec changes were verified with byte-level diffs against the live version and real test sends before shipping, a staging deploy for a prompt.</span></span>
+      </li>
+      <li>
+        <span class="mark">✓</span>
+        <span><strong>Debugging prompt drift.</strong> <span class="detail-text">Output quietly reverted to an old format weeks after the spec changed, the agent was pattern-matching on old channel history. Fixed with explicit hard-rule callouts at the point of drift.</span></span>
+      </li>
+      <li>
+        <span class="mark">✓</span>
+        <span><strong>Stateless by design.</strong> <span class="detail-text">The agent has no memory between runs, so "has this milestone already fired" is re-derived from timestamps and the known schedule alone, never stored.</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What this gives a CS owner</h2>
+    <ul class="cta-list">
+      <li>
+        <span class="mark">✓</span>
+        <span><strong>A reason to reach out, already written.</strong> <span class="detail-text">A milestone or a go-live is a warm, non-salesy opener - the digest hands it over instead of the owner having to notice it.</span></span>
+      </li>
+      <li>
+        <span class="mark">✓</span>
+        <span><strong>Risk surfaced before the renewal conversation.</strong> <span class="detail-text">Quiet accounts and inactive admins show up proactively, sorted to the top - not discovered during a QBR.</span></span>
+      </li>
+      <li>
+        <span class="mark">✓</span>
+        <span><strong>Zero new habit to build.</strong> <span class="detail-text">It arrives in the channel the team already lives in, on a schedule they don't have to remember.</span></span>
+      </li>
+      <li>
+        <span class="mark">✓</span>
+        <span><strong>One click to act.</strong> <span class="detail-text">Every account name is a live link into its CRM record - no searching, no copy-pasting a name into a search bar.</span></span>
+      </li>
+      <li>
+        <span class="mark">✓</span>
+        <span><strong>A skimmable book, even at scale.</strong> <span class="detail-text">34 accounts in one book, 9 with something to say - the top 5 per section keep the main message short; nothing is ever lost, just one click deeper.</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <p class="disclaimer">
+    All company, account, and owner names on this page are fictional, written for this
+    portfolio demo. Concept, data model, and business rules designed and iterated by me -
+    this page is a from-scratch reconstruction, not the original production interface.
+  </p>
+
+</div>
+
+<script>
+  function toggleThread() {
+    var btn = document.getElementById('threadBtn');
+    var pane = document.getElementById('threadPane');
+    var label = document.getElementById('threadBtnLabel');
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    pane.classList.toggle('open', !open);
+    label.textContent = open ? 'Open thread for 2 more' : 'Hide thread';
+  }
+</script>
