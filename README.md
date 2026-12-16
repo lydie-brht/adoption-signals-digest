@@ -87,6 +87,14 @@ That's a different kind of building than writing code by hand, but it's still a 
 - **With some owners managing 30+ accounts, one giant message got unreadable.** I settled on showing the five most important items per section up front, with the rest one click away in a thread.
 - **Exact numbers can say more than intended about an account's actual scale.** Milestone counts are rounded down before they're shown (1,247 becomes "1,240+").
 
+## Early impact
+
+After the pilot had been running long enough to measure, I ran an internal analysis of the first results. The numbers below are rounded and generalized to protect confidential account-level data, and I'm deliberately carrying over the same caveats the original analysis used: this is suggestive, not proof, and was explicitly scheduled for a confirmatory re-test once the comparison group had caught up in exposure time.
+
+- **The classification holds up.** Across roughly 190 accounts, "quiet" versus "celebrated" lined up with a consistent gap of about 3.7 points in actual platform health scores, and that gap held across every single account owner's book. The digest is pointing at the right accounts, not noise.
+- **Early velocity signal.** Accounts exposed to the digest for about 12 weeks improved their health score roughly 13x faster per week than a comparison group exposed for only about 5 weeks. That's a promising early read, not a finished result: the comparison group was small, non-randomly assigned, and had far less exposure time, which is exactly why a re-test was already scheduled rather than calling it a win.
+- **Not just the small accounts.** In the longest-running pilot books, roughly three-quarters of revenue sat on accounts that had improved since rollout, versus about a quarter in the comparison group. The signal wasn't concentrated in low-value accounts.
+
 ## Why this mattered
 
 This moved the team from *reactive* account management (catching issues at renewal time) to *proactive* relationship management (celebrating wins and catching disengagement while there's still time to act on it): no new manual task added to anyone's week.

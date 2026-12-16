@@ -310,6 +310,38 @@
     color: var(--ink-soft);
   }
 
+  /* ---- impact stats ---- */
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .impact-stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 1.1rem 1.1rem 1.2rem;
+  }
+  .impact-number {
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .impact-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin: 0.4rem 0 0.5rem;
+  }
+  .impact-note {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+
   .cta-list {
     display: flex;
     flex-direction: column;
@@ -561,9 +593,36 @@
     </ul>
   </section>
 
+  <section>
+    <h2>Early impact</h2>
+    <p class="lede" style="margin-bottom:1.2rem; font-size:0.95rem;">
+      Once the pilot had run long enough to measure, I analyzed the first results myself.
+      Numbers are rounded and generalized to protect confidential account-level data, and
+      I've kept the same caveats the original analysis used: this is suggestive, not proof,
+      and a confirmatory re-test was already scheduled before calling it a win.
+    </p>
+    <div class="impact-grid">
+      <div class="impact-stat">
+        <div class="impact-number">~3.7 pts</div>
+        <div class="impact-label">Consistent gap</div>
+        <div class="impact-note">Between "quiet" and "celebrated" accounts' actual platform health scores, holding across every account owner's book (~190 accounts evaluated).</div>
+      </div>
+      <div class="impact-stat">
+        <div class="impact-number">~13x</div>
+        <div class="impact-label">Early velocity signal</div>
+        <div class="impact-note">Weekly health-score improvement for pilot accounts (~12 weeks' exposure) versus a comparison group (~5 weeks' exposure). Small, non-random sample: a re-test was already scheduled.</div>
+      </div>
+      <div class="impact-stat">
+        <div class="impact-number">~75%</div>
+        <div class="impact-label">Of revenue, not just accounts</div>
+        <div class="impact-note">Share of revenue in the longest-running pilot books sitting on accounts that improved since rollout, versus about a quarter in the comparison group.</div>
+      </div>
+    </div>
+  </section>
+
   <p class="disclaimer">
     All company, account, and owner names on this page are fictional, written for this
-    portfolio demo. Concept, data model, and business rules designed and iterated by me -
+    portfolio demo. Concept, data model, and business rules designed and iterated by me:
     this page is a from-scratch reconstruction, not the original production interface.
   </p>
 
