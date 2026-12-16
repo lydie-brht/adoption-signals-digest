@@ -3,7 +3,7 @@
 **A bi-weekly, automated Slack digest that turns raw CRM + product-usage data into prioritized, action-ready talking points for a Customer Success team.**
 
 This repo documents the design and evolution of a system I conceived and built end-to-end: concept, data model, business rules, and iteration based on real team feedback. It's written up here for portfolio purposes: the code shown is illustrative pseudocode, not the production implementation, and all company/client/employee names below are fictional.
-
+**[Try the interactive demo](https://lydie-brht.github.io/adoption-signals-digest/)**
 ---
 
 ## The problem
