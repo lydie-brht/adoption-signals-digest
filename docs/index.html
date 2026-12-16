@@ -295,35 +295,6 @@
     border-radius: 4px;
   }
 
-  /* ---- workflow ---- */
-  .flow {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 0.75rem;
-  }
-  .flow-step {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 0.9rem 0.9rem 1rem;
-    position: relative;
-  }
-  .flow-step .num {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--accent);
-    font-weight: 700;
-  }
-  .flow-step .label {
-    font-weight: 600;
-    font-size: 0.88rem;
-    margin: 0.3rem 0 0.2rem;
-  }
-  .flow-step .note {
-    font-size: 0.78rem;
-    color: var(--ink-soft);
-  }
-
   .disclaimer {
     font-size: 0.78rem;
     color: var(--ink-faint);
@@ -405,7 +376,7 @@
             </button>
 
             <div class="thread-pane" id="threadPane">
-              <div class="signal-section-head celebrate" style="margin-top:0.4rem;">🎉 Celebrations (continued)</div>
+              <div class="signal-section-head celebrate" style="margin-top:0.4rem;">🎉 Celebrations — full list (7)</div>
               <ul class="signal-list">
                 <li><a class="acct" href="#" onclick="return false;">Lindhaven kommun</a>: crossed the <strong>100+</strong> milestone (currently 100+ registered members), <span class="touchnote">last touch date 17/08/2026</span></li>
                 <li><a class="acct" href="#" onclick="return false;">Hartvik Municipality</a>: published <a class="linkphrase" href="#" onclick="return false;">1 project</a>, now live, <span class="touchnote">last touch date 15/08/2026</span></li>
@@ -416,37 +387,6 @@
             <div class="sent-using">Sent using <span class="claude-badge">@Claude</span></div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>How it fits into the week</h2>
-    <div class="flow">
-      <div class="flow-step">
-        <div class="num">01</div>
-        <div class="label">Scheduled trigger</div>
-        <div class="note">1st &amp; 15th, 8am: rolls to the nearest weekday automatically.</div>
-      </div>
-      <div class="flow-step">
-        <div class="num">02</div>
-        <div class="label">Pull + compute</div>
-        <div class="note">CRM ownership + usage warehouse joined per account; signals computed stateless.</div>
-      </div>
-      <div class="flow-step">
-        <div class="num">03</div>
-        <div class="label">Sort by urgency</div>
-        <div class="note">At-risk, longest-untouched accounts surface first in every section.</div>
-      </div>
-      <div class="flow-step">
-        <div class="num">04</div>
-        <div class="label">Post to owner's channel</div>
-        <div class="note">Top 5 per section up front; the rest one click away in a thread.</div>
-      </div>
-      <div class="flow-step">
-        <div class="num">05</div>
-        <div class="label">Owner clicks through</div>
-        <div class="note">Account name links straight to the CRM record: no searching.</div>
       </div>
     </div>
   </section>
