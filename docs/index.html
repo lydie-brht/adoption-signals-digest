@@ -1,4 +1,4 @@
-<title>Adoption Signals Digest - Interactive Demo</title>
+<title>Adoption Signals Digest: Interactive Demo</title>
 <style>
   :root {
     --bg: #f5f3ef;
@@ -189,7 +189,8 @@
 
   .digest-title { font-size: 0.95rem; font-weight: 600; margin: 0.35rem 0 0.1rem; }
   .digest-intro { font-size: 0.82rem; color: var(--ink-soft); margin: 0 0 0.65rem; }
-  .digest-sub { font-size: 0.82rem; color: var(--ink); margin-bottom: 0.9rem; }
+  .digest-sub { font-size: 0.82rem; color: var(--ink); margin-bottom: 0.3rem; }
+  .digest-legend { font-size: 0.74rem; color: var(--ink-faint); font-style: italic; margin-bottom: 0.9rem; }
 
   .signal-section { margin-bottom: 0.9rem; }
   .signal-section-head {
@@ -214,6 +215,7 @@
     transition: background 0.12s ease;
   }
   .signal-row:hover { background: var(--surface-sunken); }
+  .signal-row .namecol { flex: none; font-weight: 600; color: var(--ink); }
   .signal-row .acct {
     font-weight: 600;
     color: var(--accent);
@@ -356,7 +358,7 @@
     <h1>Adoption Signals Digest</h1>
     <p class="lede">
       A bi-weekly automated digest that turns CRM + product-usage data into prioritized,
-      click-through talking points for a Customer Success team - delivered straight into
+      click-through talking points for a Customer Success team: delivered straight into
       the channel they already work in.
     </p>
     <div class="meta-row">
@@ -370,7 +372,7 @@
   <section>
     <h2>What an owner actually sees</h2>
     <p class="lede" style="margin-bottom:1rem; font-size:0.95rem;">
-      This is a live, interactive reconstruction - click into the thread the same way an
+      This is a live, interactive reconstruction: click into the thread the same way an
       account owner would on the 1st of the month.
     </p>
 
@@ -392,48 +394,49 @@
             </div>
             <div class="digest-title">📣 Celebration &amp; Nurture digest · 16/11/2026</div>
             <div class="digest-intro">Here's the bi-weekly roundup of client wins worth celebrating and accounts that could use a nurture touch, based on activity over the last two weeks.</div>
-            <div class="digest-sub"><strong>@Jordan</strong> - 9 of 34 accounts triggered a signal this cycle</div>
+            <div class="digest-sub"><strong>@Jordan</strong>: 9 of 34 accounts triggered a signal this cycle</div>
+            <div class="digest-legend">Each date on the right is that account's last touch: the most recent call, email, or meeting logged in the CRM.</div>
 
             <div class="signal-section">
-              <div class="signal-section-head celebrate"><span class="dot"></span> Celebrations - top 5 of 7</div>
+              <div class="signal-section-head celebrate"><span class="dot"></span> Celebrations: top 5 of 7</div>
 
               <div class="signal-row">
-                <a class="acct" href="#" onclick="return false;">Stadt Ravensholm</a>
-                <span class="detail">- published 2 projects · now live</span>
+                <span class="namecol"><a class="acct" href="#" onclick="return false;">Stadt Ravensholm</a>:</span>
+                <span class="detail">crossed 1,000 registered members (currently 1,000+) · created 2 new projects</span>
                 <span class="touch">02/09</span>
               </div>
               <div class="signal-row">
-                <a class="acct" href="#" onclick="return false;">Dunmara City Council</a>
-                <span class="detail">- created 1 new project</span>
+                <span class="namecol"><a class="acct" href="#" onclick="return false;">Dunmara City Council</a>:</span>
+                <span class="detail">published 1 project · now live</span>
                 <span class="touch">28/08</span>
               </div>
               <div class="signal-row">
-                <a class="acct" href="#" onclick="return false;">Comune di San Vitale</a>
-                <span class="detail">- first use of IdeaBoard</span>
+                <span class="namecol"><a class="acct" href="#" onclick="return false;">Comune di San Vitale</a>:</span>
+                <span class="detail">first use of IdeaBoard</span>
                 <span class="touch">25/08</span>
               </div>
               <div class="signal-row">
-                <a class="acct" href="#" onclick="return false;">Gemeente Ooievaarsveld</a>
-                <span class="detail">- created 2 new projects</span>
+                <span class="namecol"><a class="acct" href="#" onclick="return false;">Gemeente Ooievaarsveld</a>:</span>
+                <span class="detail">created 1 new project</span>
                 <span class="touch">21/08</span>
               </div>
               <div class="signal-row">
-                <a class="acct" href="#" onclick="return false;">City of Brackwell</a>
-                <span class="detail">- published 1 project · now live</span>
+                <span class="namecol"><a class="acct" href="#" onclick="return false;">City of Brackwell</a>:</span>
+                <span class="detail">first use of TownFund · created 1 new project</span>
                 <span class="touch">19/08</span>
               </div>
             </div>
 
             <div class="signal-section">
-              <div class="signal-section-head nurture"><span class="dot"></span> Nurture - top 2 of 2</div>
+              <div class="signal-section-head nurture"><span class="dot"></span> Nurture</div>
               <div class="signal-row">
-                <a class="acct" href="#" onclick="return false;">Nordwatt Energie AG</a>
-                <span class="detail">- no new project activity in 60+ days</span>
+                <span class="namecol"><a class="acct" href="#" onclick="return false;">Nordwatt Energie AG</a>:</span>
+                <span class="detail">no new project activity in 60+ days</span>
                 <span class="touch">14/06</span>
               </div>
               <div class="signal-row">
-                <a class="acct" href="#" onclick="return false;">BrightGrid Utilities</a>
-                <span class="detail">- no admin activity in 30+ days</span>
+                <span class="namecol"><a class="acct" href="#" onclick="return false;">BrightGrid Utilities</a>:</span>
+                <span class="detail">no admin activity in 30+ days</span>
                 <span class="touch">22/07</span>
               </div>
             </div>
@@ -447,15 +450,15 @@
             </button>
 
             <div class="thread-pane" id="threadPane">
-              <div class="signal-section-head celebrate" style="margin-top:0.4rem;"><span class="dot"></span> Celebrations 6-7</div>
+              <div class="signal-section-head celebrate" style="margin-top:0.4rem;"><span class="dot"></span> Celebrations 6 to 7</div>
               <div class="signal-row">
-                <a class="acct" href="#" onclick="return false;">Lindhaven kommun</a>
-                <span class="detail">- crossed 500 registered members (currently 500+)</span>
+                <span class="namecol"><a class="acct" href="#" onclick="return false;">Lindhaven kommun</a>:</span>
+                <span class="detail">crossed 100 registered members (currently 100+)</span>
                 <span class="touch">17/08</span>
               </div>
               <div class="signal-row">
-                <a class="acct" href="#" onclick="return false;">Hartvik Municipality</a>
-                <span class="detail">- first use of TownFund</span>
+                <span class="namecol"><a class="acct" href="#" onclick="return false;">Hartvik Municipality</a>:</span>
+                <span class="detail">published 1 project · now live</span>
                 <span class="touch">15/08</span>
               </div>
             </div>
@@ -473,7 +476,7 @@
       <div class="flow-step">
         <div class="num">01</div>
         <div class="label">Scheduled trigger</div>
-        <div class="note">1st &amp; 15th, 8am - rolls to the nearest weekday automatically.</div>
+        <div class="note">1st &amp; 15th, 8am: rolls to the nearest weekday automatically.</div>
       </div>
       <div class="flow-step">
         <div class="num">02</div>
@@ -493,7 +496,7 @@
       <div class="flow-step">
         <div class="num">05</div>
         <div class="label">Owner clicks through</div>
-        <div class="note">Account name links straight to the CRM record - no searching.</div>
+        <div class="note">Account name links straight to the CRM record: no searching.</div>
       </div>
     </div>
   </section>
@@ -507,21 +510,19 @@
       brief an engineer, except here the "engineer" reads a plain-language brief and runs
       it directly, rather than writing code I'd then maintain myself.
     </p>
-    <p class="lede" style="margin-bottom:1rem; font-size:0.95rem;">
-      Here are a few things we ran into along the way, and fixed together:
-    </p>
+    <h3 style="font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; margin: 1.8rem 0 0.75rem;">Things I ran into and fixed</h3>
     <ul class="cta-list">
       <li>
         <span class="mark">✓</span>
-        <span><strong>A milestone kept firing every single time</strong>, <span class="detail-text">instead of only the moment an account crossed it. Fixed so it only speaks up on the actual crossing.</span></span>
+        <span><strong>A milestone kept firing every single time</strong>, <span class="detail-text">instead of only the moment an account crossed it. I fixed it so it only speaks up on the actual crossing.</span></span>
       </li>
       <li>
         <span class="mark">✓</span>
-        <span><strong>A line once described a feature an account had never touched.</strong> <span class="detail-text">The agent had guessed instead of checking. We added a simple rule: nothing gets written unless there's a real record behind it.</span></span>
+        <span><strong>A line once described a feature an account had never touched.</strong> <span class="detail-text">The agent had guessed instead of checking. I added a simple rule: nothing gets written unless there's a real record behind it.</span></span>
       </li>
       <li>
         <span class="mark">✓</span>
-        <span><strong>The digest once landed on a weekend</strong>, <span class="detail-text">which reads as low-effort. We adjusted the schedule so it always lands on the nearest working day.</span></span>
+        <span><strong>The digest once landed on a weekend</strong>, <span class="detail-text">which reads as low-effort. I adjusted the schedule so it always lands on the nearest working day.</span></span>
       </li>
       <li>
         <span class="mark">✓</span>
@@ -529,7 +530,7 @@
       </li>
       <li>
         <span class="mark">✓</span>
-        <span><strong>One giant message got unreadable</strong> <span class="detail-text">once owners had 30+ accounts. We settled on the top 5 per section up front, the rest one click away in a thread.</span></span>
+        <span><strong>One giant message got unreadable</strong> <span class="detail-text">once owners had 30+ accounts. I settled on the top 5 per section up front, the rest one click away in a thread.</span></span>
       </li>
     </ul>
   </section>
@@ -539,11 +540,11 @@
     <ul class="cta-list">
       <li>
         <span class="mark">✓</span>
-        <span><strong>A reason to reach out, already written.</strong> <span class="detail-text">A milestone or a go-live is a warm, non-salesy opener - the digest hands it over instead of the owner having to notice it.</span></span>
+        <span><strong>A reason to reach out, already written.</strong> <span class="detail-text">A milestone or a go-live is a warm, non-salesy opener: the digest hands it over instead of the owner having to notice it.</span></span>
       </li>
       <li>
         <span class="mark">✓</span>
-        <span><strong>Risk surfaced before the renewal conversation.</strong> <span class="detail-text">Quiet accounts and inactive admins show up proactively, sorted to the top - not discovered during a QBR.</span></span>
+        <span><strong>Risk surfaced before the renewal conversation.</strong> <span class="detail-text">Quiet accounts and inactive admins show up proactively, sorted to the top: not discovered during a QBR.</span></span>
       </li>
       <li>
         <span class="mark">✓</span>
@@ -551,11 +552,11 @@
       </li>
       <li>
         <span class="mark">✓</span>
-        <span><strong>One click to act.</strong> <span class="detail-text">Every account name is a live link into its CRM record - no searching, no copy-pasting a name into a search bar.</span></span>
+        <span><strong>One click to act.</strong> <span class="detail-text">Every account name is a live link into its CRM record: no searching, no copy-pasting a name into a search bar.</span></span>
       </li>
       <li>
         <span class="mark">✓</span>
-        <span><strong>A skimmable book, even at scale.</strong> <span class="detail-text">34 accounts in one book, 9 with something to say - the top 5 per section keep the main message short; nothing is ever lost, just one click deeper.</span></span>
+        <span><strong>A skimmable book, even at scale.</strong> <span class="detail-text">34 accounts in one book, 9 with something to say: the top 5 per section keep the main message short; nothing is ever lost, just one click deeper.</span></span>
       </li>
     </ul>
   </section>

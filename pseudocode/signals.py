@@ -56,7 +56,7 @@ def compute_signals(account: Account, usage_history: dict[date, int], today: dat
         signals.append(f"crossed {band:,} registered users (currently {round_down_with_plus(account.usage_count)})")
 
     if account.went_live_15d:
-        signals.append("published a project - now live")
+        signals.append("published a project: now live")
     elif account.new_projects_15d == 1:
         signals.append("created 1 new project")
     elif account.new_projects_15d > 1:
@@ -78,13 +78,13 @@ def build_digest(owner: str, accounts: list[Account], top_n: int = 5) -> tuple[s
     ordered = sort_most_urgent_first(accounts)
     main, overflow = ordered[:top_n], ordered[top_n:]
 
-    lines = [f"📣 Celebration & Nurture digest - @{owner}", f"{len(accounts)} accounts have a signal this run", ""]
+    lines = [f"📣 Celebration & Nurture digest: @{owner}", f"{len(accounts)} accounts have a signal this run", ""]
     for a in main:
-        lines.append(f"• {a.name} - last touch {a.last_touch:%d/%m/%Y}")
+        lines.append(f"• {a.name}: last touch {a.last_touch:%d/%m/%Y}")
 
     overflow_msg = None
     if overflow:
-        overflow_lines = [f"{a.name} - last touch {a.last_touch:%d/%m/%Y}" for a in overflow]
+        overflow_lines = [f"{a.name}: last touch {a.last_touch:%d/%m/%Y}" for a in overflow]
         overflow_msg = "\n".join(overflow_lines)
 
     return "\n".join(lines), overflow_msg
