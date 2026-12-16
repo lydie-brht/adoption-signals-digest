@@ -187,15 +187,22 @@
   }
   .msg-time { font-size: 0.75rem; color: var(--ink-faint); }
 
-  .digest-title { font-size: 0.95rem; font-weight: 600; margin: 0.35rem 0 0.1rem; }
-  .digest-intro { font-size: 0.82rem; color: var(--ink-soft); margin: 0 0 0.65rem; }
-  .digest-sub { font-size: 0.82rem; color: var(--ink); margin-bottom: 0.3rem; }
-  .digest-legend { font-size: 0.74rem; color: var(--ink-faint); font-style: italic; margin-bottom: 0.9rem; }
+  .digest-title { font-size: 0.95rem; font-weight: 700; margin: 0.35rem 0 0.55rem; }
+  .digest-intro { font-size: 0.86rem; color: var(--ink-soft); margin: 0 0 0.7rem; }
+  .digest-sub { font-size: 0.86rem; color: var(--ink); margin-bottom: 0.8rem; }
+  .mention-chip {
+    background: var(--chip-bg);
+    color: var(--accent);
+    font-weight: 600;
+    padding: 0.03rem 0.35rem;
+    border-radius: 4px;
+  }
 
   .signal-section { margin-bottom: 0.9rem; }
   .signal-section-head {
-    font-size: 0.82rem;
+    font-size: 0.86rem;
     font-weight: 700;
+    font-style: italic;
     display: flex;
     align-items: center;
     gap: 0.4rem;
@@ -203,36 +210,29 @@
   }
   .signal-section-head.celebrate { color: var(--celebrate); }
   .signal-section-head.nurture { color: var(--nurture); }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
-  .signal-row {
+  .signal-list {
+    list-style: disc;
+    padding-left: 1.3rem;
+    margin: 0;
     display: flex;
-    align-items: flex-start;
-    gap: 0.6rem;
-    padding: 0.4rem 0.5rem;
-    border-radius: 7px;
-    font-size: 0.86rem;
-    transition: background 0.12s ease;
+    flex-direction: column;
+    gap: 0.45rem;
   }
-  .signal-row:hover { background: var(--surface-sunken); }
-  .signal-row .namecol { flex: none; font-weight: 600; color: var(--ink); }
-  .signal-row .acct {
+  .signal-list li {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .signal-list .acct,
+  .signal-list .linkphrase {
     font-weight: 600;
     color: var(--accent);
     cursor: pointer;
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
-  .signal-row .acct:hover { border-bottom-color: var(--accent); }
-  .signal-row .detail { color: var(--ink-soft); }
-  .signal-row .touch {
-    margin-left: auto;
-    flex: none;
-    font-size: 0.74rem;
-    color: var(--ink-faint);
-    font-variant-numeric: tabular-nums;
-    padding-top: 0.05rem;
-  }
+  .signal-list .touchnote { color: var(--ink-faint); font-style: italic; }
 
   .thread-toggle {
     display: flex;
@@ -275,10 +275,24 @@
   .thread-pane .signal-row { font-size: 0.82rem; }
 
   .footer-line {
-    font-size: 0.76rem;
+    font-size: 0.8rem;
     color: var(--ink-faint);
-    padding: 0.6rem 0 1rem;
-    border-top: 1px solid var(--line);
+    font-style: italic;
+    padding-top: 0.7rem;
+    margin-top: 0.3rem;
+  }
+  .sent-using {
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+    margin-top: 0.6rem;
+  }
+  .claude-badge {
+    background: var(--chip-bg);
+    color: var(--accent);
+    font-weight: 600;
+    font-style: normal;
+    padding: 0.03rem 0.35rem;
+    border-radius: 4px;
   }
 
   /* ---- workflow ---- */
@@ -310,69 +324,6 @@
     color: var(--ink-soft);
   }
 
-  /* ---- impact stats ---- */
-  .impact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-  }
-  .impact-stat {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--accent);
-    border-radius: 10px;
-    padding: 1.1rem 1.1rem 1.2rem;
-  }
-  .impact-number {
-    font-family: var(--font-display);
-    font-size: 2.1rem;
-    font-weight: 500;
-    color: var(--accent);
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-  .impact-label {
-    font-size: 0.82rem;
-    font-weight: 600;
-    margin: 0.4rem 0 0.5rem;
-  }
-  .impact-note {
-    font-size: 0.78rem;
-    color: var(--ink-soft);
-    line-height: 1.45;
-  }
-
-  .cta-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .cta-list li {
-    display: flex;
-    gap: 0.8rem;
-    align-items: flex-start;
-    font-size: 0.92rem;
-  }
-  .cta-list .mark {
-    flex: none;
-    width: 1.3rem;
-    height: 1.3rem;
-    border-radius: 50%;
-    background: var(--accent-ink);
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.75rem;
-    font-weight: 700;
-    margin-top: 0.1rem;
-  }
-  .cta-list strong { font-weight: 600; }
-  .cta-list span.detail-text { color: var(--ink-soft); }
-
   .disclaimer {
     font-size: 0.78rem;
     color: var(--ink-faint);
@@ -397,7 +348,6 @@
       <span><strong>~400</strong> accounts covered</span>
       <span><strong>12</strong> account owners</span>
       <span><strong>Twice a month</strong> · 1st &amp; 15th</span>
-      <span><strong>0</strong> dashboards to check</span>
     </div>
   </header>
 
@@ -424,78 +374,46 @@
               <span class="bot-tag">APP</span>
               <span class="msg-time">8:03 AM</span>
             </div>
-            <div class="digest-title">📣 Celebration &amp; Nurture digest · 16/11/2026</div>
+            <div class="digest-title">📣 Celebration &amp; Nurture: bi-weekly digest, 16/11/2026</div>
             <div class="digest-intro">Here's the bi-weekly roundup of client wins worth celebrating and accounts that could use a nurture touch, based on activity over the last two weeks.</div>
-            <div class="digest-sub"><strong>@Jordan</strong>: 9 of 34 accounts triggered a signal this cycle</div>
-            <div class="digest-legend">Each date on the right is that account's last touch: the most recent call, email, or meeting logged in the CRM.</div>
+            <div class="digest-sub"><span class="mention-chip">@Jordan</span>: 9 of 34 accounts triggered a signal this cycle</div>
 
             <div class="signal-section">
-              <div class="signal-section-head celebrate"><span class="dot"></span> Celebrations: top 5 of 7</div>
-
-              <div class="signal-row">
-                <span class="namecol"><a class="acct" href="#" onclick="return false;">Stadt Ravensholm</a>:</span>
-                <span class="detail">crossed 1,000 registered members (currently 1,000+) · created 2 new projects</span>
-                <span class="touch">02/09</span>
-              </div>
-              <div class="signal-row">
-                <span class="namecol"><a class="acct" href="#" onclick="return false;">Dunmara City Council</a>:</span>
-                <span class="detail">published 1 project · now live</span>
-                <span class="touch">28/08</span>
-              </div>
-              <div class="signal-row">
-                <span class="namecol"><a class="acct" href="#" onclick="return false;">Comune di San Vitale</a>:</span>
-                <span class="detail">first use of IdeaBoard</span>
-                <span class="touch">25/08</span>
-              </div>
-              <div class="signal-row">
-                <span class="namecol"><a class="acct" href="#" onclick="return false;">Gemeente Ooievaarsveld</a>:</span>
-                <span class="detail">created 1 new project</span>
-                <span class="touch">21/08</span>
-              </div>
-              <div class="signal-row">
-                <span class="namecol"><a class="acct" href="#" onclick="return false;">City of Brackwell</a>:</span>
-                <span class="detail">first use of TownFund · created 1 new project</span>
-                <span class="touch">19/08</span>
-              </div>
+              <div class="signal-section-head celebrate">🎉 Celebrations: top 5 of 7</div>
+              <ul class="signal-list">
+                <li><a class="acct" href="#" onclick="return false;">Stadt Ravensholm</a>: crossed the <strong>1,000+</strong> milestone (currently 1,020+ registered members) &middot; created 2 new projects, <span class="touchnote">last touch date 02/09/2026</span></li>
+                <li><a class="acct" href="#" onclick="return false;">Dunmara City Council</a>: published <a class="linkphrase" href="#" onclick="return false;">1 project</a>, now live, <span class="touchnote">last touch date 28/08/2026</span></li>
+                <li><a class="acct" href="#" onclick="return false;">Comune di San Vitale</a>: first use of <a class="linkphrase" href="#" onclick="return false;">IdeaBoard</a>, <span class="touchnote">last touch date 25/08/2026</span></li>
+                <li><a class="acct" href="#" onclick="return false;">Gemeente Ooievaarsveld</a>: created <a class="linkphrase" href="#" onclick="return false;">1 new project</a>, <span class="touchnote">last touch date 21/08/2026</span></li>
+                <li><a class="acct" href="#" onclick="return false;">City of Brackwell</a>: first use of <a class="linkphrase" href="#" onclick="return false;">TownFund</a> &middot; created <a class="linkphrase" href="#" onclick="return false;">1 new project</a>, <span class="touchnote">last touch date 19/08/2026</span></li>
+              </ul>
             </div>
 
             <div class="signal-section">
-              <div class="signal-section-head nurture"><span class="dot"></span> Nurture</div>
-              <div class="signal-row">
-                <span class="namecol"><a class="acct" href="#" onclick="return false;">Nordwatt Energie AG</a>:</span>
-                <span class="detail">no new project activity in 60+ days</span>
-                <span class="touch">14/06</span>
-              </div>
-              <div class="signal-row">
-                <span class="namecol"><a class="acct" href="#" onclick="return false;">BrightGrid Utilities</a>:</span>
-                <span class="detail">no admin activity in 30+ days</span>
-                <span class="touch">22/07</span>
-              </div>
+              <div class="signal-section-head nurture">💊 Nurture</div>
+              <ul class="signal-list">
+                <li><a class="acct" href="#" onclick="return false;">Nordwatt Energie AG</a>: no new project activity in 60+ days, <span class="touchnote">last touch date 14/06/2026</span></li>
+                <li><a class="acct" href="#" onclick="return false;">BrightGrid Utilities</a>: no admin activity in 30+ days, <span class="touchnote">last touch date 22/07/2026</span></li>
+              </ul>
             </div>
 
             <button class="thread-toggle" id="threadBtn" aria-expanded="false" aria-controls="threadPane" onclick="toggleThread()">
               <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M4 2L9 6L4 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span id="threadBtnLabel">📎 Open thread for 2 more</span>
-              <span class="count-pill">2</span>
+              <span id="threadBtnLabel">📎 Full lists (7 celebrations, 2 nurture) continue in thread</span>
             </button>
 
             <div class="thread-pane" id="threadPane">
-              <div class="signal-section-head celebrate" style="margin-top:0.4rem;"><span class="dot"></span> Celebrations 6 to 7</div>
-              <div class="signal-row">
-                <span class="namecol"><a class="acct" href="#" onclick="return false;">Lindhaven kommun</a>:</span>
-                <span class="detail">crossed 100 registered members (currently 100+)</span>
-                <span class="touch">17/08</span>
-              </div>
-              <div class="signal-row">
-                <span class="namecol"><a class="acct" href="#" onclick="return false;">Hartvik Municipality</a>:</span>
-                <span class="detail">published 1 project · now live</span>
-                <span class="touch">15/08</span>
-              </div>
+              <div class="signal-section-head celebrate" style="margin-top:0.4rem;">🎉 Celebrations (continued)</div>
+              <ul class="signal-list">
+                <li><a class="acct" href="#" onclick="return false;">Lindhaven kommun</a>: crossed the <strong>100+</strong> milestone (currently 100+ registered members), <span class="touchnote">last touch date 17/08/2026</span></li>
+                <li><a class="acct" href="#" onclick="return false;">Hartvik Municipality</a>: published <a class="linkphrase" href="#" onclick="return false;">1 project</a>, now live, <span class="touchnote">last touch date 15/08/2026</span></li>
+              </ul>
             </div>
 
-            <div class="footer-line">Accounts are sorted by last touch date, never-touched first. In the thread, celebrations are listed in full first, followed by nurture.</div>
+            <div class="footer-line">Accounts are sorted by last touch date (never-touched first). In the thread (if any): celebrations are listed in full first, followed by nurture.</div>
+            <div class="sent-using">Sent using <span class="claude-badge">@Claude</span></div>
           </div>
         </div>
       </div>
@@ -533,93 +451,6 @@
     </div>
   </section>
 
-  <section>
-    <h2>How I built this</h2>
-    <p class="lede" style="margin-bottom:1rem; font-size:0.95rem;">
-      I didn't write the production code myself. I designed it: which signals were worth
-      tracking, what counts as a milestone, how accounts should be prioritized, what the
-      message should sound like. I built it by directing an AI agent (Claude) the way I'd
-      brief an engineer, except here the "engineer" reads a plain-language brief and runs
-      it directly, rather than writing code I'd then maintain myself.
-    </p>
-    <h3 style="font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; margin: 1.8rem 0 0.75rem;">Things I ran into and fixed</h3>
-    <ul class="cta-list">
-      <li>
-        <span class="mark">✓</span>
-        <span><strong>A milestone kept firing every single time</strong>, <span class="detail-text">instead of only the moment an account crossed it. I fixed it so it only speaks up on the actual crossing.</span></span>
-      </li>
-      <li>
-        <span class="mark">✓</span>
-        <span><strong>A line once described a feature an account had never touched.</strong> <span class="detail-text">The agent had guessed instead of checking. I added a simple rule: nothing gets written unless there's a real record behind it.</span></span>
-      </li>
-      <li>
-        <span class="mark">✓</span>
-        <span><strong>The digest once landed on a weekend</strong>, <span class="detail-text">which reads as low-effort. I adjusted the schedule so it always lands on the nearest working day.</span></span>
-      </li>
-      <li>
-        <span class="mark">✓</span>
-        <span><strong>Two account managers shared a first name</strong>, <span class="detail-text">and their digests briefly crossed into the same channel. Matching on full names fixed it.</span></span>
-      </li>
-      <li>
-        <span class="mark">✓</span>
-        <span><strong>One giant message got unreadable</strong> <span class="detail-text">once owners had 30+ accounts. I settled on the top 5 per section up front, the rest one click away in a thread.</span></span>
-      </li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>What this gives a CS owner</h2>
-    <ul class="cta-list">
-      <li>
-        <span class="mark">✓</span>
-        <span><strong>A reason to reach out, already written.</strong> <span class="detail-text">A milestone or a go-live is a warm, non-salesy opener: the digest hands it over instead of the owner having to notice it.</span></span>
-      </li>
-      <li>
-        <span class="mark">✓</span>
-        <span><strong>Risk surfaced before the renewal conversation.</strong> <span class="detail-text">Quiet accounts and inactive admins show up proactively, sorted to the top: not discovered during a QBR.</span></span>
-      </li>
-      <li>
-        <span class="mark">✓</span>
-        <span><strong>Zero new habit to build.</strong> <span class="detail-text">It arrives in the channel the team already lives in, on a schedule they don't have to remember.</span></span>
-      </li>
-      <li>
-        <span class="mark">✓</span>
-        <span><strong>One click to act.</strong> <span class="detail-text">Every account name is a live link into its CRM record: no searching, no copy-pasting a name into a search bar.</span></span>
-      </li>
-      <li>
-        <span class="mark">✓</span>
-        <span><strong>A skimmable book, even at scale.</strong> <span class="detail-text">34 accounts in one book, 9 with something to say: the top 5 per section keep the main message short; nothing is ever lost, just one click deeper.</span></span>
-      </li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Early impact</h2>
-    <p class="lede" style="margin-bottom:1.2rem; font-size:0.95rem;">
-      Once the pilot had run long enough to measure, I analyzed the first results myself.
-      Numbers are rounded and generalized to protect confidential account-level data, and
-      I've kept the same caveats the original analysis used: this is suggestive, not proof,
-      and a confirmatory re-test was already scheduled before calling it a win.
-    </p>
-    <div class="impact-grid">
-      <div class="impact-stat">
-        <div class="impact-number">~3.7 pts</div>
-        <div class="impact-label">Consistent gap</div>
-        <div class="impact-note">Between "quiet" and "celebrated" accounts' actual platform health scores, holding across every account owner's book (~190 accounts evaluated).</div>
-      </div>
-      <div class="impact-stat">
-        <div class="impact-number">~13x</div>
-        <div class="impact-label">Early velocity signal</div>
-        <div class="impact-note">Weekly health-score improvement for pilot accounts (~12 weeks' exposure) versus a comparison group (~5 weeks' exposure). Small, non-random sample: a re-test was already scheduled.</div>
-      </div>
-      <div class="impact-stat">
-        <div class="impact-number">~75%</div>
-        <div class="impact-label">Of revenue, not just accounts</div>
-        <div class="impact-note">Share of revenue in the longest-running pilot books sitting on accounts that improved since rollout, versus about a quarter in the comparison group.</div>
-      </div>
-    </div>
-  </section>
-
   <p class="disclaimer">
     All company, account, and owner names on this page are fictional, written for this
     portfolio demo. Concept, data model, and business rules designed and iterated by me:
@@ -636,6 +467,6 @@
     var open = btn.getAttribute('aria-expanded') === 'true';
     btn.setAttribute('aria-expanded', String(!open));
     pane.classList.toggle('open', !open);
-    label.textContent = open ? '📎 Open thread for 2 more' : 'Hide thread';
+    label.textContent = open ? '📎 Full lists (7 celebrations, 2 nurture) continue in thread' : '📎 Hide thread';
   }
 </script>
