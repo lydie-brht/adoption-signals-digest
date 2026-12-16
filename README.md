@@ -4,7 +4,7 @@
 
 This repo documents the design and evolution of a system I conceived and built end-to-end: concept, data model, business rules, and iteration based on real team feedback. It's written up here for portfolio purposes: the code shown is illustrative pseudocode, not the production implementation, and all company/client/employee names below are fictional.
 
-**[Try the interactive demo](https://claude.ai/code/artifact/ec4e2244-7443-4712-9a94-ccfd2f59580f)** (click into the thread to see the overflow pattern), or open `docs/index.html` locally.
+**[Try the interactive demo](https://lydie-brht.github.io/adoption-signals-digest/)**
 
 ---
 
